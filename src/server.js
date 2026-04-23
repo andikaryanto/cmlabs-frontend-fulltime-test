@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const { crawlWebsite } = require('./crawler');
 
 const app = express();
 const PORT = process.env.PORT || 3100;
@@ -50,6 +51,7 @@ function normalizeUrl(input) {
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/crawled', express.static(path.join(__dirname, '..', 'crawled')));
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
@@ -59,7 +61,7 @@ app.get('/targets', (req, res) => {
   res.json({ targets: crawlTargets });
 });
 
-app.post('/crawl', (req, res) => {
+app.post('/crawl', async (req, res) => {
   const selectedTarget = req.body.target;
   const target = crawlTargets.find((item) => item.id === selectedTarget);
 
@@ -90,13 +92,27 @@ app.post('/crawl', (req, res) => {
     crawlTarget.label = customUrl;
   }
 
-  return res.json({
-    result: {
-      status: 'pending',
-      message: `Crawler untuk ${crawlTarget.url} belum diaktifkan. UI dan endpoint eksekusi sudah siap.`,
-      target: crawlTarget,
-    },
-  });
+  try {
+    const crawlResult = await crawlWebsite(crawlTarget);
+
+    return res.json({
+      result: {
+        status: 'success',
+        message: `Crawler selesai. HTML tersimpan di ${crawlResult.relativePath}.`,
+        target: crawlTarget,
+        file: crawlResult,
+      },
+    });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      result: {
+        status: 'error',
+        message: `Crawler gagal: ${error.message}`,
+      },
+    });
+  }
 });
 
 app.listen(PORT, () => {

@@ -223,6 +223,23 @@ legend {
   color: var(--muted);
 }
 
+.result-card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent-dark);
+  font-weight: 900;
+}
+
+.result-card--success {
+  background: #e8f4dc;
+  border-color: #aacd91;
+}
+
+.result-card--error {
+  background: #f9dfd5;
+  border-color: #e3a38d;
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;

@@ -47,7 +47,7 @@ function renderTargets(targets) {
 function showResult(message, status = 'pending') {
   resultCard.hidden = false;
   resultCard.className = `result-card result-card--${status}`;
-  resultMessage.textContent = message;
+  resultMessage.innerHTML = message;
 }
 
 async function loadTargets() {
@@ -75,6 +75,14 @@ crawlerForm.addEventListener('submit', async (event) => {
       }),
     });
     const data = await response.json();
+
+    if (data.result.file) {
+      showResult(
+        `${data.result.message}<br /><a href="/${data.result.file.relativePath.replace(/\\/g, '/')}" target="_blank" rel="noreferrer">Buka file HTML</a>`,
+        data.result.status,
+      );
+      return;
+    }
 
     showResult(data.result.message, data.result.status);
   } catch (error) {
