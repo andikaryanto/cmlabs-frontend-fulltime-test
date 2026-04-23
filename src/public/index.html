@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Website Crawler</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Express Crawler</p>
+        <h1>Crawl website SPA, SSR, atau PWA ke file HTML.</h1>
+        <p class="hero-copy">
+          Pilih salah satu target website, lalu jalankan crawler. Tahap ini
+          menyiapkan UI dan endpoint eksekusi sebelum engine crawler dipasang.
+        </p>
+
+        <form class="crawler-form" id="crawler-form">
+          <fieldset>
+            <legend>Target website</legend>
+            <div class="target-grid" id="target-grid"></div>
+            <label class="custom-url-field" id="custom-url-field" for="custom-url" hidden>
+              <span>Masukkan URL website bebas</span>
+              <input
+                id="custom-url"
+                name="customUrl"
+                type="text"
+                inputmode="url"
+                placeholder="https://example.com"
+                autocomplete="url"
+              />
+            </label>
+          </fieldset>
+
+          <button class="crawl-button" type="submit">Crawl Website</button>
+        </form>
+
+        <aside class="result-card" id="result-card" hidden>
+          <strong>Status</strong>
+          <p id="result-message"></p>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
